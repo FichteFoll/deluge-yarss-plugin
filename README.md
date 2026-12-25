@@ -13,7 +13,8 @@ created because the original is no longer maintained.
 
 Deluge 2.2, both with the stock plugin loader and the importlib-based plugin loader.
 
-Python 3.11 to 3.14.
+Python 3.9 to 3.14.
+Python 3.9 is what the official Deluge 2.2.0 Windows installer bundles.
 
 ## Installation
 

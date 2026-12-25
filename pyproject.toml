@@ -7,7 +7,7 @@ name = "YaRSS2"
 dynamic = ["version"]
 description = "Yet another RSS 2"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.9"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [
@@ -17,6 +17,8 @@ authors = [
 classifiers = [
     "Framework :: Twisted",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -53,7 +55,8 @@ dev = [
     "ruff",
 ]
 gui = ["pygobject"]
-vendor = ["vendoring==1.4.0", "pip"]
+# vendoring 1.4.0 requires Python 3.11.
+vendor = ["vendoring==1.4.0; python_version >= '3.11'", "pip"]
 
 [tool.uv]
 default-groups = ["dev"]

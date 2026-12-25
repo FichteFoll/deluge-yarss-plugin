@@ -5,6 +5,12 @@ in the [original repository on Bitbucket](https://bitbucket.org/bendikro/deluge-
 Bitbucket has since discontinued its issue tracker,
 so these issues are no longer available.
 
+## Unreleased
+
+### Highlights
+
+* Lowered the minimum supported Python version to 3.9, so the plugin works with the official Deluge 2.2.0 Windows installer, which bundles Python 3.9.
+
 ## v2.10.0 - 2026-10-11
 
 This release moves the project to GitHub
