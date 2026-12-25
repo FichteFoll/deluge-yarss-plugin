@@ -5,7 +5,7 @@ in the [original repository on Bitbucket](https://bitbucket.org/bendikro/deluge-
 Bitbucket has since discontinued its issue tracker,
 so these issues are no longer available.
 
-## Unreleased
+## v2.10.1 - 2026-12-25
 
 ### Highlights
 
