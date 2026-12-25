@@ -12,3 +12,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Refresh `uv.lock` within the existing constraints in a single PR,
+    # instead of one PR per dependency that also bumps `pyproject.toml`.
+    versioning-strategy: "lockfile-only"
+    groups:
+      uv:
+        patterns:
+          - "*"
