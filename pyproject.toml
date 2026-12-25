@@ -43,9 +43,9 @@ YaRSS2 = "deluge_yarss2:WebUIPlugin"
 
 [dependency-groups]
 dev = [
-    "deluge>=2.2,<2.3",
-    # PyPI wheels exist only for 2.0.x (up to cp313).
-    "libtorrent>=2.0,<2.2",
+    "deluge>=2.2",
+    # Deluge requires libtorrent >= 1.2 but does not declare it.
+    "libtorrent>=1.2",
     # Stock Deluge 2.2.0 imports pkg_resources, which setuptools 82 removed.
     "setuptools<82",
     # 26.3 removed crypto.X509Req, which deluged needs at startup.
@@ -55,8 +55,7 @@ dev = [
     "ruff",
 ]
 gui = ["pygobject"]
-# vendoring 1.4.0 requires Python 3.11.
-vendor = ["vendoring==1.4.0; python_version >= '3.11'", "pip"]
+vendor = ["vendoring>=1.0", "pip"]
 
 [tool.uv]
 default-groups = ["dev"]
