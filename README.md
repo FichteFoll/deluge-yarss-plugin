@@ -2,7 +2,9 @@
 
 Yet another RSS 2, an RSS plugin for Deluge.
 
-Author: Bro <bro.development@gmail.com>
+Author: Bro ([@bendikro](https://github.com/bendikro)) <bro.devel+yarss2@gmail.com>
+
+Maintainer: FichteFoll ([@FichteFoll](https://github.com/FichteFoll)) <fichtefoll2@googlemail.com>
 
 Based on YaRSS by Camillo Dell'mour.
 
