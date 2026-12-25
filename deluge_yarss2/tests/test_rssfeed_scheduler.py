@@ -27,7 +27,7 @@ from deluge_yarss2.yarss_config import YARSSConfigChangedEvent
 
 from . import common as test_common
 from .test_torrent_handling import TestComponent
-from .utils.log_utils import plugin_tests_logger_name
+from .utils.log_utils import assert_no_logs, plugin_tests_logger_name
 
 log = logging.getLogger(plugin_tests_logger_name)
 
@@ -287,7 +287,7 @@ class RSSFeedSchedulerTestCase(unittest.TestCase):
         # Like deleting the feed while its scheduled run is still fetching
         del self.config.get_config()["rssfeeds"]["0"]
         self.scheduler.delete_timer("0")
-        with self.assertNoLogs(plugin_tests_logger_name, level="WARNING"):
+        with assert_no_logs(self, plugin_tests_logger_name, level="WARNING"):
             clock.pump([1] * 60)
 
         self.assertEqual(run_times, [61])

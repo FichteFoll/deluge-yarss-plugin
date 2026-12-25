@@ -21,7 +21,7 @@ from deluge_yarss2.util import common, logging
 from . import common as test_common
 from .base import TestCaseDebug
 from .utils import assert_equal
-from .utils.log_utils import plugin_tests_logger_name
+from .utils.log_utils import assert_no_logs, plugin_tests_logger_name
 
 log = logging.getLogger(plugin_tests_logger_name)
 
@@ -386,7 +386,7 @@ class RSSFeedHandlingTestCase(unittest.TestCase, TestCaseDebug):
         )
 
         # An undated item must not trigger isodate_to_datetime's own parse warning.
-        with self.assertNoLogs("deluge_yarss2.util.common", level="WARNING"):
+        with assert_no_logs(self, "deluge_yarss2.util.common", level="WARNING"):
             handler.fetch_feed(subscription_data, rssfeed_data, fetch_data)
 
         self.assertEqual(fetch_data["matching_torrents"], [])

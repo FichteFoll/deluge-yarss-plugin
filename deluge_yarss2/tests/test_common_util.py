@@ -63,12 +63,12 @@ class CommonUtilTestCase(unittest.TestCase):
 
     def test_isodate_to_datetime_keeps_utc_offset(self):
         result = common.isodate_to_datetime("2020-03-29T10:00:00+02:00")
-        self.assertEqual(result, datetime.datetime(2020, 3, 29, 8, 0, tzinfo=datetime.UTC))
+        self.assertEqual(result, datetime.datetime(2020, 3, 29, 8, 0, tzinfo=datetime.timezone.utc))
         self.assertEqual(result.utcoffset(), datetime.timedelta(hours=2))
 
     def test_isodate_to_datetime_assigns_utc_to_naive_date(self):
         result = common.isodate_to_datetime("2020-03-29T10:00:00")
-        self.assertEqual(result, datetime.datetime(2020, 3, 29, 10, 0, tzinfo=datetime.UTC))
+        self.assertEqual(result, datetime.datetime(2020, 3, 29, 10, 0, tzinfo=datetime.timezone.utc))
         self.assertEqual(result.utcoffset(), datetime.timedelta(0))
 
     def test_isodate_to_datetime_overflowing_date_returns_default_date(self):
@@ -91,7 +91,7 @@ class CommonUtilTestCase(unittest.TestCase):
         time.tzset()
 
     def assert_close_to_now(self, dt):
-        self.assertLess(abs(dt - datetime.datetime.now(datetime.UTC)), datetime.timedelta(seconds=1))
+        self.assertLess(abs(dt - datetime.datetime.now(datetime.timezone.utc)), datetime.timedelta(seconds=1))
 
     def test_get_current_date_is_aware_and_denotes_now(self):
         # POSIX zone at UTC+05:30, independent of the installed zone database

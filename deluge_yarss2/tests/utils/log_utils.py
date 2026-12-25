@@ -1,3 +1,4 @@
+import contextlib
 import logging
 import os
 import sys
@@ -93,3 +94,36 @@ def setup_tests_loggers(yarss2_tests_log_level_str, yarss2_log_level_str, deluge
     console_handler.addFilter(ConsoleFilter())
 
     root.addHandler(console_handler)
+
+
+class _RecordingHandler(logging.Handler):
+    def __init__(self, level):
+        super().__init__(level)
+        self.records = []
+
+    def emit(self, record):
+        self.records.append(record)
+
+
+@contextlib.contextmanager
+def assert_no_logs(testcase, logger_name, level):
+    """Fails `testcase` if `logger_name` logs at `level` or above inside the block.
+
+    Stand-in for `TestCase.assertNoLogs`, which needs Python 3.10.
+    `level` is a level name such as "WARNING" or a number.
+    """
+    if isinstance(level, str):
+        level = logging.getLevelName(level)
+    logger = logging.getLogger(logger_name)
+    handler = _RecordingHandler(level)
+    old_handlers, old_level, old_propagate = logger.handlers, logger.level, logger.propagate
+    logger.handlers = [handler]
+    logger.setLevel(level)
+    logger.propagate = False
+    try:
+        yield
+    finally:
+        logger.handlers, logger.level, logger.propagate = old_handlers, old_level, old_propagate
+    if handler.records:
+        formatter = logging.Formatter(logging.BASIC_FORMAT)
+        testcase.fail("Unexpected logs found: " + repr([formatter.format(record) for record in handler.records]))

@@ -41,7 +41,7 @@ def get_deluge_version():
 # The web UI also publishes scripts by their file name.
 # `importlib.resources.as_file` is unsuitable for this:
 # it extracts each call to a new temp file with a random name,
-# and on Python 3.11 it cannot extract directories.
+# and before Python 3.12 it cannot extract directories.
 # Instead, files from a zip are extracted once,
 # keeping their relative path, into a temp dir that is removed at exit.
 @functools.cache
@@ -53,7 +53,8 @@ def _get_extraction_dir():
 
 def get_resource(filename, path="data"):
     relative_path = PurePosixPath(path or "", filename)
-    resource = importlib.resources.files("deluge_yarss2").joinpath(*relative_path.parts)
+    # `zipfile.Path.joinpath` takes a single argument before Python 3.10.
+    resource = importlib.resources.files("deluge_yarss2").joinpath(str(relative_path))
     if isinstance(resource, Path):
         return str(resource)
     extracted = _get_extraction_dir().joinpath(*relative_path.parts)
